@@ -5,9 +5,15 @@
 const data = {
   en: {
     title: "Clean Up\nYour\nMails",
+    dragHint: "Drag to clean your device",
+    cta: "Clean My Device",
+    winTitle: "Looks easy? It is.",
   },
   sp: {
     title: "Limpia\nTus\nCorreos",
+    dragHint: "Arrastra para limpiar tu dispositivo",
+    cta: "Limpiar Mi Dispositivo",
+    winTitle: "¿Parece fácil? Lo es.",
   },
 };
 
