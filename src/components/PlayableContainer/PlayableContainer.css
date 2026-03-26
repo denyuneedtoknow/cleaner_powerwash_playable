@@ -1,0 +1,64 @@
+.playable {
+  width: 100vw;
+  height: 100dvh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 0;
+  background: #1b2f8f;
+}
+
+.device {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.device--phone {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  max-width: none;
+  max-height: none;
+  background: #1b2f8f;
+}
+
+.playable--tablet {
+  padding: 24px 16px;
+  align-items: center;
+}
+
+.playable--tablet .device {
+  min-width: 0;
+  min-height: 0;
+  border-radius: 24px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+}
+
+.playable--tablet .device--phone {
+  width: min(calc(var(--frame-width) * 1px), calc(100vw - 32px));
+  height: auto;
+  aspect-ratio: var(--frame-width) / var(--frame-height);
+  max-height: calc(100dvh - 48px);
+  max-width: calc((100dvh - 48px) * (var(--frame-width) / var(--frame-height)));
+}
+
+.device__screen.playable__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}
