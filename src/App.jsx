@@ -89,6 +89,7 @@ export default function App() {
   const storageRef = useRef(null);
   const ctaRef = useRef(null);
   const isDraggingRef = useRef(false);
+  const [isDragging, setIsDragging] = useState(false);
   const strokeCountRef = useRef(0);
   const [brushPos, setBrushPos] = useState(null);
   const [interacted, setInteracted] = useState(false);
@@ -148,6 +149,7 @@ export default function App() {
       if (ctaRef.current?.contains(e.target)) return;
       if (e.cancelable) e.preventDefault();
       isDraggingRef.current = true;
+      setIsDragging(true);
       setInteracted(true);
       const { x, y } = getPos(e);
       setBrushPos({ x, y });
@@ -168,6 +170,7 @@ export default function App() {
 
   const handleEnd = useCallback(() => {
     isDraggingRef.current = false;
+    setIsDragging(false);
   }, []);
 
   useEffect(() => {
@@ -207,10 +210,10 @@ export default function App() {
         </div>
       )}
 
-      {brushPos && !won && (
+      {brushPos && isDragging && !won && (
         <img
           src={cleanerLogo}
-          className={`screen__brush${isDraggingRef.current ? " screen__brush--active" : ""}`}
+          className={`screen__brush screen__brush--active`}
           style={{ left: brushPos.x, top: brushPos.y }}
           draggable={false}
           alt=""
